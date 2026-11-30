@@ -5,13 +5,13 @@
 #!arguments=刷新Cron:"*/20 * * * *",抓取开关:"",存储前缀:"cm2",面板标题:"移动卡2",面板刷新间隔:"1800",手机号:""
 
 [Script]
-{{{抓取开关}}}中国移动登录捕获2 = type=http-request, pattern=^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/, script-path=zgyd.js, requires-body=true, timeout=15, argument=prefix={{{存储前缀}}}&title={{{面板标题}}}&phone={{{手机号}}}
+{{{抓取开关}}}中国移动登录捕获2 = type=http-request, pattern=^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/, script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/zgyd.js, requires-body=true, timeout=15, argument=prefix={{{存储前缀}}}&title={{{面板标题}}}&phone={{{手机号}}}
 
-{{{抓取开关}}}中国移动Cookie捕获2 = type=http-response, pattern=^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/, script-path=zgyd.js, requires-body=false, timeout=15, argument=prefix={{{存储前缀}}}
+{{{抓取开关}}}中国移动Cookie捕获2 = type=http-response, pattern=^https?:\/\/(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)(:\d+)?\/, script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/zgyd.js, requires-body=false, timeout=15, argument=prefix={{{存储前缀}}}
 
-中国移动保活2 = type=cron, cronexp="{{{刷新Cron}}}", script-path=zgyd.js, wake-system=1, timeout=60, argument=action=task&prefix={{{存储前缀}}}&title={{{面板标题}}}&phone={{{手机号}}}
+中国移动保活2 = type=cron, cronexp="{{{刷新Cron}}}", script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/zgyd.js, wake-system=1, timeout=60, argument=action=task&prefix={{{存储前缀}}}&title={{{面板标题}}}&phone={{{手机号}}}
 
-中国移动面板2 = type=generic, script-path=zgyd.js, timeout=30, argument=action=panel&prefix={{{存储前缀}}}&title={{{面板标题}}}&phone={{{手机号}}}
+中国移动面板2 = type=generic, script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/zgyd.js, timeout=30, argument=action=panel&prefix={{{存储前缀}}}&title={{{面板标题}}}&phone={{{手机号}}}
 
 [Panel]
 中国移动面板2 = script-name=中国移动面板2, title="移动卡2", content="正在拉取数据...", style=info, update-interval={{{面板刷新间隔}}}
