@@ -1,0 +1,12 @@
+#!name=WorkBuddy Buddy加油站
+#!desc=WorkBuddy Buddy加油站多账号每日自动签到。
+#!arguments=CRON定时设置:"0 9 * * *", Token获取开关:""
+#!category=每日签到
+#!arguments-desc=CRON定时设置: 签到脚本的 CRON 表达式; Token获取开关: 填写 # 即可禁用Token捕获
+[Script]
+{{{Token获取开关}}} WorkBuddy Capture = type=http-request, pattern=^https?:\/\/(copilot\.tencent\.com|www\.codebuddy\.cn)\/, requires-body=false, script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WorkBuddyCapture.js
+
+WorkBuddy Checkin = type=cron, cronexp="{{{CRON定时设置}}}", script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WorkBuddyCheckin.js, timeout=60
+
+[MITM]
+hostname = %APPEND% copilot.tencent.com, www.codebuddy.cn
