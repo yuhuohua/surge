@@ -7,28 +7,28 @@
 
 [Script]
 # ---- 每日全任务（签到+领奖+AI豆任务+拓展活动+周三拼图+评价+兑换+豆苗+领券+话费）----
-中国移动·每日全任务 = type=cron,cronexp="{{{签到分钟}}} {{{签到小时}}} * * *",timeout=900,script-path=cmcc2.js,argument=mode=all&policy={{{出站策略}}}&rateExchange={{{评价币兑换}}}
+中国移动·每日全任务 = type=cron,cronexp="{{{签到分钟}}} {{{签到小时}}} * * *",timeout=900,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc2.js,argument=mode=all&policy={{{出站策略}}}&rateExchange={{{评价币兑换}}}
 
 # ---- 每小时保活（重置 app_token 计时，维持长期免抓包）----
-中国移动·保活 = type=cron,cronexp="{{{账号保活分钟}}} * * * *",timeout=120,script-path=cmcc2.js,argument=mode=keepalive&keepalive={{{保活开关}}}&policy={{{出站策略}}}
+中国移动·保活 = type=cron,cronexp="{{{账号保活分钟}}} * * * *",timeout=120,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc2.js,argument=mode=keepalive&keepalive={{{保活开关}}}&policy={{{出站策略}}}
 
 # ---- 抓包：签到主凭证(appTokenLogin 请求体) ----
-中国移动·抓包-签到凭证 = type=http-request,pattern=^https?://wx\.10086\.cn/qwhdsso/appTokenLogin,script-path=cmcc-capture.js,argument=capture={{{抓包开关}}},requires-body=true
+中国移动·抓包-签到凭证 = type=http-request,pattern=^https?://wx\.10086\.cn/qwhdsso/appTokenLogin,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-capture.js,argument=capture={{{抓包开关}}},requires-body=true
 
 # ---- 抓包：AI豆苗凭证(coc3 Cookie) + client.app 侧的面板参数(autoLogin 请求体) ----
-中国移动·抓包-豆苗凭证 = type=http-request,pattern=^https?://client\.app\.coc\.10086\.cn/,script-path=cmcc-capture.js,argument=capture={{{抓包开关}}}&phone={{{抓包归属手机号}}},requires-body=true
+中国移动·抓包-豆苗凭证 = type=http-request,pattern=^https?://client\.app\.coc\.10086\.cn/,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-capture.js,argument=capture={{{抓包开关}}}&phone={{{抓包归属手机号}}},requires-body=true
 
 # ---- 抓包：话费查询凭证(jsessionid-cmcc) ----
-中国移动·抓包-话费会话 = type=http-request,pattern=^https?://touch\.10086\.cn/,script-path=cmcc-capture.js,argument=capture={{{抓包开关}}}&phone={{{抓包归属手机号}}}
+中国移动·抓包-话费会话 = type=http-request,pattern=^https?://touch\.10086\.cn/,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-capture.js,argument=capture={{{抓包开关}}}&phone={{{抓包归属手机号}}}
 
 # ---- 抓包：面板参数(10086.online-cmcc.cn autoLogin 请求体) ----
-中国移动·抓包-面板参数 = type=http-request,pattern=^https?://10086\.online-cmcc\.cn/,script-path=cmcc-capture.js,argument=capture={{{抓包开关}}},requires-body=true
+中国移动·抓包-面板参数 = type=http-request,pattern=^https?://10086\.online-cmcc\.cn/,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-capture.js,argument=capture={{{抓包开关}}},requires-body=true
 
 # ---- 抓包：面板 Cookie 刷新(autoLogin 响应 Set-Cookie) ----
-中国移动·抓包-面板Cookie = type=http-response,pattern=^https?://(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)/,script-path=cmcc-capture.js,argument=capture={{{抓包开关}}}
+中国移动·抓包-面板Cookie = type=http-response,pattern=^https?://(client\.app\.coc\.10086\.cn|10086\.online-cmcc\.cn)/,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-capture.js,argument=capture={{{抓包开关}}}
 
 # ---- 多账号面板（Surge 面板：每账号一段，显示话费/语音/通用及定向流量/今日/日均/剩余天数）----
-中国移动·面板 = type=generic,script-path=cmcc-panel.js,timeout=120
+中国移动·面板 = type=generic,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-panel.js,timeout=120
 
 
 [Panel]
