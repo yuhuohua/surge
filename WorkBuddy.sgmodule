@@ -3,11 +3,11 @@
 #!arguments=CRON定时设置:"0 9 * * *", Token获取开关:""
 #!category=每日签到
 #!author=〈ザㄩメ火华
-#!arguments-desc=CRON定时设置: 签到脚本的 CRON 表达式; Token获取开关: 填写 # 即可禁用Token捕获
+#!arguments-desc=签到小时\n每日自动任务的执行时间-小时（0-23），默认 9。\n\n签到分钟\n每日自动任务的执行时间-分钟（0-59），默认 0。\n\nToken获取开关\n填写 # 即可禁用 Token 捕获，默认留空。\n\n清空账号\n默认留空（正常每日签到）。手动运行前填写：0 = 清空全部账号；1 = 清除账号 1；2 = 清除账号 2；……依次类推。填好后手动运行一次「WorkBuddy Checkin」即执行清除并通知，不会再继续签到；清完请改回留空，否则下次定时任务还会继续清除。
 [Script]
 {{{Token获取开关}}} WorkBuddy Capture = type=http-request, pattern=^https?:\/\/(copilot\.tencent\.com|www\.codebuddy\.cn)\/, requires-body=false, script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WorkBuddyCapture.js
 
-WorkBuddy Checkin = type=cron, cronexp="{{{CRON定时设置}}}", script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WorkBuddyCheckin.js, timeout=60
+WorkBuddy Checkin = type=cron, cronexp="{{{签到分钟}}} {{{签到小时}}} * * *", argument=clear={{{清空账号}}}, script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/WorkBuddyCheckin.js, timeout=60
 
 [MITM]
 hostname = %APPEND% copilot.tencent.com, www.codebuddy.cn
