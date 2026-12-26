@@ -2,7 +2,7 @@
 #!desc=中国移动 App 一体化：自动抓包凭证 + 每小时保活 + 每日全部活动任务（签到领奖/AI豆任务/拓展活动/周三充值日/评价有礼/AI豆兑换/AI豆苗/领券中心/话费查询）+ 独立秒杀卡点。
 #!category=每日签到
 #!author=〈ザㄩメ火华
-#!arguments=签到小时:9,签到分钟:0,账号保活分钟:*/20,保活开关:true,抓包开关:true,出站策略:DIRECT,评价币兑换:auto,抓包归属手机号:auto
+#!arguments=签到小时:9,签到分钟:0,账号保活分钟:20,保活开关:true,抓包开关:true,出站策略:DIRECT,评价币兑换:auto,抓包归属手机号:auto
 #!arguments-desc=签到小时\n每日全任务的执行时间-小时（0-23），默认 9。\n\n签到分钟\n每日全任务的执行时间-分钟（0-59），默认 0。\n\n账号保活分钟\n每小时账号保活的执行时间-分钟（0-59），默认 每20分钟一次。\n\n保活开关\n每小时保活，维持长期免抓包。默认开（true）；关闭填 false（也可填 0 / off / no）。关闭后 app_token 约 2 小时过期，次日签到会失败。\n\n抓包开关\n打开移动 App 页面时自动抓凭证。默认开（true）；关闭填 false（也可填 0 / off / no）。关了就只跑任务、不再更新凭证。\n\n出站策略\n请求走哪条出站策略。默认 DIRECT（直连）；若直连 wx.10086.cn 超时/挂起，改成你的代理策略组名（如节点组）。\n\n评价币兑换\n评价币自动兑换话费券。默认 auto（兑 2 元话费券）；只评价不兑换填 false 或留空。\n\n秒杀小时\n秒杀卡点的小时（0-23），默认 11。需开启下方「限时秒杀」Cron 才生效。\n\n抓包归属手机号\n多账号专用：切号后若 App 没触发签到抓包（靠脚本续签、静默切号），coc3/fee 凭证会存错账号。这里手动填当前账号手机号或尾号（如 8158），抓到的 AI豆苗/话费凭证会强制存到该号名下；抓完建议改回 auto。默认 auto 或留空则按最近签到抓包的账号自动归属。
 
 [Script]
@@ -10,7 +10,7 @@
 中国移动·每日全任务 = type=cron,cronexp="{{{签到分钟}}} {{{签到小时}}} * * *",timeout=900,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc2.js,argument=mode=all&policy={{{出站策略}}}&rateExchange={{{评价币兑换}}}
 
 # ---- 每小时保活（重置 app_token 计时，维持长期免抓包）----
-中国移动·保活 = type=cron,cronexp="{{{账号保活分钟}}} * * * *",timeout=120,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc2.js,argument=mode=keepalive&keepalive={{{保活开关}}}&policy={{{出站策略}}}
+中国移动·保活 = type=cron,cronexp="*/{{{账号保活分钟}}} * * * *",timeout=120,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc2.js,argument=mode=keepalive&keepalive={{{保活开关}}}&policy={{{出站策略}}}
 
 # ---- 抓包：签到主凭证(appTokenLogin 请求体) ----
 中国移动·抓包-签到凭证 = type=http-request,pattern=^https?://wx\.10086\.cn/qwhdsso/appTokenLogin,script-path=https://raw.githubusercontent.com/yuhuohua/jb/refs/heads/main/cmcc-capture.js,argument=capture={{{抓包开关}}},requires-body=true
