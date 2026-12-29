@@ -6,4 +6,4 @@ http-request ^https?://([^/]+\.)?surrit\.com/ header-del Referer
 http-request ^https?://([^/]+\.)?surrit\.com/ header-add Referer https://missav.live/
 
 [MITM]
-hostname = %APPEND% *.surrit.com
+hostname = %APPEND% surrit.com, *.surrit.com
