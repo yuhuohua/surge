@@ -4,6 +4,10 @@
 [Header Rewrite]
 http-request ^https?://([^/]+\.)?surrit\.com/ header-del Referer
 http-request ^https?://([^/]+\.)?surrit\.com/ header-add Referer https://missav.live/
+http-request ^https?://([^/]+\.)?surrit\.com/ header-del User-Agent
+http-request ^https?://([^/]+\.)?surrit\.com/ header-add User-Agent "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1"
+http-request ^https?://([^/]+\.)?surrit\.com/ header-del Cookie
+http-request ^https?://([^/]+\.)?surrit\.com/ header-del exportkey
 
 [MITM]
 hostname = %APPEND% surrit.com, *.surrit.com
