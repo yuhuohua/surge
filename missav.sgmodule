@@ -1,0 +1,9 @@
+#!name=missav二维码
+#!desc=missav二维码专用
+
+[Header Rewrite]
+http-request ^https?://([^/]+\.)?surrit\.com/ header-del Referer
+http-request ^https?://([^/]+\.)?surrit\.com/ header-add Referer https://missav.live/
+
+[MITM]
+hostname = %APPEND% *.surrit.com
